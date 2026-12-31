@@ -90,7 +90,7 @@ export const staticData = {
             { name: "Touka Kirishima", artist: "Tokyo Ghoul", image: `${CDN_BASE}/imagens/characters/touka.webp` },
             { name: "Beatrix / Bunlith", artist: "It’s Bunlith! The Witch Upstairs", image: `${CDN_BASE}/imagens/characters/beatrix-bunlith.webp` }
         ]},
-        { icon: "fas fa-music", soundtracks: true, items: [
+        { icon: "fas fa-music", items: [
             { name: "Die For You", artist: "Joji", image: `${CDN_BASE}/imagens/albums/DieForYou.webp` },
             { name: "Duvet", artist: "bôa", image: `${CDN_BASE}/imagens/albums/Duvet.webp` },
             { name: "Fake Plastic Trees", artist: "Radiohead", image: `${CDN_BASE}/imagens/albums/FakePlasticTrees.webp` },
@@ -187,8 +187,8 @@ export const languageData = {
             intro: "Estudo Ciência da Computação e trabalho com DataOps. Amo tecnologia, jogos e boas histórias. Meu jogo favorito é Cyberpunk 2077.",
             fields: [
                 { label: "Idade", value: "22 Anos", icon: "fa-birthday-cake" },
-                { label: "Gênero", value: "Secret", icon: "fa-venus-mars" },
-                { label: "Sexualidade", value: "Secret", icon: "fa-heart" },
+                { label: "Gênero", value: "Confidencial", icon: "fa-venus-mars" },
+                { label: "Sexualidade", value: "Confidencial", icon: "fa-heart" },
                 { label: "Localização", value: "Brasil", icon: "fa-map-marker-alt" }
             ],
             directive: {
@@ -357,8 +357,8 @@ export const languageData = {
             intro: "Estudio Ciencias de la Computación y trabajo en DataOps. Me encantan la tecnología, los videojuegos y las buenas historias. Mi juego favorito es Cyberpunk 2077.",
             fields: [
                 { label: "Edad", value: "22 Años", icon: "fa-birthday-cake" },
-                { label: "Género", value: "Secret", icon: "fa-venus-mars" },
-                { label: "Sexualidad", value: "Secret", icon: "fa-heart" },
+                { label: "Género", value: "Confidencial", icon: "fa-venus-mars" },
+                { label: "Sexualidad", value: "Confidencial", icon: "fa-heart" },
                 { label: "Ubicación", value: "Brasil", icon: "fa-map-marker-alt" }
             ],
             directive: {
@@ -406,23 +406,12 @@ export const languageData = {
         records: {
             title: "Registros Personales",
             items: [
-                "Tengo más de 10k horas en Counter-Strike y Fortnite cada uno",
-                "Mi primera consola fue una PlayStation 2",
-                "Prefiero juegos con narrativas profundas que me conmuevan emocionalmente",
-                "Oyente asiduo de rock alternativo",
-                "A veces escucho la misma canción durante días",
-                "Tengo una guitarra y estoy aprendiendo a tocar, también quiero aprender batería",
+                "Adoro a Shadow",
+                "Mis ships favoritos son Sonadow, Huskerdust y M&M (Millie y Moxxie)",
                 "Amo Helluva Boss y Hazbin Hotel",
-                "Mis personajes favoritos son Moxxie, Millie, Stolas, Husk y Angel Dust",
                 "Mi canción favorita de Helluva Boss es 'Just Look My Way' y de Hazbin Hotel es 'Loser, Baby'",
-                "Soy adicto a leer mangas y manhwas",
-                "Tengo la colección completa de Tokyo Ghoul y Bungou Stray Dogs",
                 "Tengo una figura de acción de Kaneki Kakuja",
-                "El pasado no me define.",
-                "Yo decido mi propio camino.",
-                "A veces, es necesario destruir para crear algo nuevo.",
-                "No necesito amigos, pero no los rechazaré.",
-                "El poder supremo es una carga."
+                "Me encanta leer mangas y manhwas"
             ]
         },
         gallery: {
@@ -453,8 +442,8 @@ export const languageData = {
             intro: "コンピューターサイエンスを学び、DataOpsの仕事をしています。テクノロジー、ゲーム、そして面白い物語が大好きです。一番好きなゲームは『サイバーパンク2077』です。",
             fields: [
                 { label: "年齢", value: "22歳", icon: "fa-birthday-cake" },
-                { label: "性別", value: "Secret", icon: "fa-venus-mars" },
-                { label: "セクシュアリティ", value: "Secret", icon: "fa-heart" },
+                { label: "性別", value: "非公開", icon: "fa-venus-mars" },
+                { label: "セクシュアリティ", value: "非公開", icon: "fa-heart" },
                 { label: "場所", value: "ブラジル", icon: "fa-map-marker-alt" }
             ],
             directive: {
@@ -502,23 +491,12 @@ export const languageData = {
         records: {
             title: "個人的な記録",
             items: [
-                "Counter-StrikeとFortniteでそれぞれ1万時間以上プレイしています",
-                "最初のコンソールはPlayStation 2でした",
-                "感情に訴える深い物語のあるゲームが好きです",
-                "オルタナティブロックの熱心なリスナーです",
-                "同じ曲を何日も繰り返し聴くことがあります",
-                "ギターを持っていて、演奏を学んでいます。ドラムも学びたいです",
+                "シャドウが大好きです",
+                "好きなカップリングはSonadow、Huskerdust、M&M（ミリーとモクシー）です",
                 "Helluva BossとHazbin Hotelが大好きです",
-                "お気に入りのキャラクターはモクシー、ミリー、ストラス、ハスク、エンジェルダストです",
                 "Helluva Bossで一番好きな曲は「Just Look My Way」、Hazbin Hotelでは「Loser, Baby」です",
-                "マンガとマンファを読むのが大好きです",
-                "東京喰種と文豪ストレイドッグスの全巻を持っています",
                 "カネキカクジャのアクションフィギュアを持っています",
-                "過去は私を定義しない。",
-                "自分の道は自分で決める。",
-                "時には、新しいものを創造するために破壊しなければならない。",
-                "友達は必要ないが、拒絶はしない。",
-                "究極の力は負担だ。"
+                "漫画とマンファを読むのが大好きです"
             ]
         },
         gallery: {

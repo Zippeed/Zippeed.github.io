@@ -92,7 +92,11 @@ export function createEmbers(worldCanvas, reducedMotion) {
       cancelAnimationFrame(frame);
       frame = previous = 0;
     }
-    if (enabled && !document.hidden) paint();
+    if (!enabled) {
+      for (const { ctx, width, height } of layers.values()) ctx.clearRect(0, 0, width, height);
+      return;
+    }
+    if (!document.hidden) paint();
     if (animate && !frame) frame = requestAnimationFrame(advance);
   }
 

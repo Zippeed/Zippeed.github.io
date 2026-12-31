@@ -2,7 +2,7 @@ import { staticData, languageData } from './data.js';
 import { icon } from './icons.js';
 import { ui, languageNames, escapeHtml as esc, storage } from './ui.js';
 import { AudioPlayer, formatTime, tracks } from './audio.js';
-import { renderProfile, renderAffinities, renderRecords, renderGallery, renderStatus } from './renderers.js';
+import { renderProfile, renderAffinities, renderRecords, renderGallery, renderStatus, renderSoundtracks } from './renderers.js';
 import { createEmbers } from './embers.js';
 
 const $ = id => document.getElementById(id);
@@ -58,7 +58,9 @@ function render({ focus = false } = {}) {
   $('mobile-overlay').setAttribute('aria-label', text.closeMenu);
   $('effects-toggle').setAttribute('aria-label', text.effects);
   $('effects-toggle').title = text.effects;
-  $('official-soundtracks').textContent = text.officialSoundtracks;
+  $('official-soundtracks-label').textContent = text.officialSoundtracks;
+  $('official-soundtracks').innerHTML = renderSoundtracks(text);
+  $('site-track-label').textContent = text.siteTrack;
   updateMenuLabel();
   updateConnection();
   renderListening();
@@ -75,7 +77,7 @@ function updatePlayer() {
   const elapsed = player.audio?.currentTime || 0;
   const status = player.error ? text.audioError : player.pending ? text.loading : player.playing ? text.playing : text.paused;
   $('track-name-display').textContent = player.track.name;
-  $('player-track-title').textContent = player.track.name;
+  $('bgm-track').value = String(player.index);
   $('track-state').textContent = status;
   $('player-compact').textContent = text.trackCompact;
   $('player-toggle').classList.toggle('is-playing', player.playing);
@@ -110,20 +112,22 @@ function togglePlayer(force) {
   $('player-toggle').setAttribute('aria-expanded', String(open));
 }
 function updateMenuLabel() {
-  $('mobile-menu-toggle').innerHTML = icon(state.menuOpen ? 'close' : 'menu');
-  $('mobile-menu-toggle').setAttribute('aria-label', state.menuOpen ? u().closeMenu : u().openMenu);
+  $('mobile-menu-toggle').setAttribute('aria-label', u().openMenu);
   $('mobile-menu-toggle').setAttribute('aria-expanded', String(state.menuOpen));
+  $('sidebar-close').setAttribute('aria-label', u().closeMenu);
 }
 function toggleMenu(open = !state.menuOpen, restoreFocus = true) {
   state.menuOpen = open;
   $('sidebar').classList.toggle('is-open', open);
   $('mobile-overlay').hidden = !open;
+  $('sidebar-close').hidden = !open;
+  $('mobile-menu-toggle').inert = open;
   $('sidebar').inert = mobile.matches && !open;
   $('main-content').inert = open;
   document.querySelector('.topbar-controls').inert = open;
   document.body.classList.toggle('modal-open', open);
   updateMenuLabel();
-  if (open) { togglePlayer(false); $('sidebar').querySelector('a')?.focus(); }
+  if (open) { togglePlayer(false); $('sidebar-close').focus(); }
   else if (restoreFocus && mobile.matches) $('mobile-menu-toggle').focus();
 }
 function updateConnection() {
@@ -222,6 +226,8 @@ $('skip-link').addEventListener('click', event => {
 });
 $('bgm-prev-btn').innerHTML = icon('prev');
 $('bgm-next-btn').innerHTML = icon('next');
+$('mobile-menu-toggle').innerHTML = icon('menu');
+$('sidebar-close').innerHTML = icon('close');
 $('lightbox-close').innerHTML = icon('close');
 $('lightbox-prev').innerHTML = icon('chevron');
 $('lightbox-next').innerHTML = icon('chevron');
@@ -231,13 +237,14 @@ $('bgm-next-btn').addEventListener('click', () => player.select(player.index + 1
 $('bgm-mute-btn').addEventListener('click', () => player.toggleMute());
 $('bgm-vol-slider').addEventListener('input', event => player.setVolume(Number(event.target.value) / 100));
 $('bgm-seek').addEventListener('input', event => player.seek(Number(event.target.value)));
+$('bgm-track').replaceChildren(...tracks.map(({ name }, index) => new Option(name, String(index))));
+$('bgm-track').addEventListener('change', event => player.select(Number(event.target.value)));
 $('player-toggle').addEventListener('click', () => togglePlayer());
-$('official-soundtracks').href = `#affinities/${staticData.affinities.findIndex(category => category.soundtracks)}`;
-$('official-soundtracks').addEventListener('click', () => {
-  togglePlayer(false);
-  $('content-window').focus({ preventScroll: true });
+document.querySelector('.player-anchor').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) togglePlayer(false);
 });
 $('mobile-menu-toggle').addEventListener('click', () => toggleMenu());
+$('sidebar-close').addEventListener('click', () => toggleMenu(false));
 $('mobile-overlay').addEventListener('click', () => toggleMenu(false));
 $('effects-toggle').addEventListener('click', () => {
   const enabled = $('effects-toggle').getAttribute('aria-pressed') !== 'true';

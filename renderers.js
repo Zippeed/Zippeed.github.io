@@ -44,17 +44,14 @@ export function renderCollection(items, u, gallery = false) {
   }).join('');
 }
 export function renderAffinities(t, u, category) {
-  const { items, soundtracks } = staticData.affinities[category];
-  return `<header class="page-heading"><h1>${esc(t.title)}</h1></header><div class="category-tabs" role="group" aria-label="${esc(t.title)}">${t.categories.map((cat, index) => `<button data-category="${index}" class="category-button" aria-pressed="${index === category}">${icon(staticData.affinities[index].icon)}${esc(cat.name)}</button>`).join('')}</div>${soundtracks ? renderSoundtracks(u) : ''}<div id="affinities-content" class="${items[0]?.isEmbed ? 'playlist-grid' : 'collection-grid'}">${renderCollection(items, u)}</div>`;
+  const { items } = staticData.affinities[category];
+  return `<header class="page-heading"><h1>${esc(t.title)}</h1></header><div class="category-tabs" role="group" aria-label="${esc(t.title)}">${t.categories.map((cat, index) => `<button data-category="${index}" class="category-button" aria-pressed="${index === category}">${icon(staticData.affinities[index].icon)}${esc(cat.name)}</button>`).join('')}</div><div id="affinities-content" class="${items[0]?.isEmbed ? 'playlist-grid' : 'collection-grid'}">${renderCollection(items, u)}</div>`;
 }
-function renderSoundtracks(u) {
-  return `<section class="soundtracks" aria-labelledby="soundtracks-title">
-    <div class="section-heading"><h2 id="soundtracks-title">${esc(u.officialSoundtracks)}</h2>${icon('music')}</div>
-    <div class="soundtrack-groups">${Object.entries(staticData.soundtracks).map(([type, releases]) => `<div>
-      <h3>${esc(u[type])}</h3>
+export function renderSoundtracks(u) {
+  return `<div class="soundtrack-groups">${Object.entries(staticData.soundtracks).map(([type, releases]) => `<section aria-label="${esc(u[type])}">
+      <h2>${esc(u[type])}</h2>
       <ul>${releases.map(({ name, credit, platform, url }) => `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} — ${esc(platform)} (${esc(u.external)})"><span><strong>${esc(name)}</strong><small>${esc(credit)}</small></span><span class="soundtrack-platform">${esc(platform)} ${icon('arrow')}</span></a></li>`).join('')}</ul>
-    </div>`).join('')}</div>
-  </section>`;
+    </section>`).join('')}</div>`;
 }
 export function renderRecords(t, u) {
   return `<header class="page-heading"><h1>${esc(t.title)}</h1></header><div class="records-grid">${t.items.map(item => `<article class="record-card">${icon('records')}<p>${esc(item)}</p></article>`).join('')}</div>`;
