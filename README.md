@@ -32,6 +32,7 @@ Os comandos individuais são `npm run check`, `npm test` e `npm run build`. Para
 - `ui.js`: textos dos controles, escape de HTML e armazenamento tolerante a falhas.
 - `renderers.js`: apresentação das seções; iframes só carregam ao abrir playlists.
 - `audio.js`: player com carregamento sob demanda, avanço automático, volume, mute e proteção contra eventos de faixas antigas.
+- `embers.js`: brasas do dossiê e da ARK, com um ciclo de animação compartilhado e densidade menor no celular.
 - `icons.js`: SVGs locais; sem fontes de ícones.
 - `styles.css`: CSS nativo com tokens, Grid, breakpoints e respeito a movimento reduzido.
 - `fonts/`: VT323 e Share Tech Mono locais, com licenças OFL.
@@ -48,5 +49,7 @@ Os links das seções e categorias funcionam com o histórico do navegador. O id
 As sete esmeraldas e o código Konami ativam o modo Super Shadow; o botão de retorno restaura o modo normal. Três cliques rápidos no avatar ou na marca abrem All Hail Shadow no player.
 
 O Last.fm depende da API externa e não impede o restante do site de funcionar. Playlists dependem do Spotify. Offline, o terminal e imagens já visitadas continuam disponíveis após a primeira visita em produção; músicas e iframes exigem conexão.
+
+O player inclui a instrumental original **ARK Transmission**. Afinidades → Músicas reúne também links oficiais de trilhas dos jogos e dos filmes de Sonic e Shadow.
 
 Ao publicar mudanças futuras, altere a versão `CACHE` de `sw.js`. O build copia apenas os assets referenciados. As músicas são os maiores arquivos do pacote e não baixam no carregamento inicial. As coleções usam miniaturas WebP locais em `imagens/thumbs/`; o lightbox carrega o original apenas ao ampliar. Ao adicionar uma imagem a `data.js`, inclua também sua miniatura no mesmo caminho relativo dentro de `imagens/thumbs/`.

@@ -1,15 +1,15 @@
 # P//SHADOW — direção visual
 
-O site é um espaço pessoal com a forma de um terminal G.U.N. do universo de Shadow. A apresentação aprovada como referência é a versão anterior à reformulação de portfólio. O objetivo desta revisão é recuperar essa identidade enquanto preserva as correções de navegação, áudio e desempenho.
+O site é um espaço pessoal com a forma de um dossiê da ARK em um terminal G.U.N. A referência visual é o mockup refinado com a apresentação de Zipped ao lado de Shadow, o emblema Black Arms em segundo plano e a barra `FILE #50-ARK`.
 
 ## Linguagem do site
 
-- Preto `#050505`, superfícies quase pretas, vermelho `#ff4151`, bordas em vinho `#442025`, texto claro `#ded9da` e texto secundário `#aaa0a2`.
+- Preto `#050506`, superfícies quase pretas, vermelho `#ff3648` e dourado `#e3ba65` nos detalhes da energia Chaos. O modo Super Shadow muda a diagonal e as brasas para dourado.
 - Share Tech Mono para texto; VT323 para títulos, marca e navegação. Fontes locais com suas licenças OFL.
-- Avatar grande e quadrado, marca Black Arms, navegação lateral e janela de arquivos. Shadow aparece como imagem de fundo; não há banner publicitário com nome gigante.
+- Avatar quadrado com canto chanfrado, marca Black Arms, navegação lateral e janela de arquivos. No Painel, a apresentação e o render de Shadow dividem a primeira tela. As esmeraldas vêm logo abaixo, seguidas por redes e setup.
 - Conteúdo e vocabulário pessoal existentes continuam em `data.js`. Não adicionar slogans, títulos promocionais, estatísticas falsas ou descrições genéricas.
 - Redes são canais com os ícones originais. Setup é uma lista de equipamento. Coleções são capas. Não transformar tudo em cartões de produto arredondados.
-- Interações têm destaque no foco, seleção e reprodução. Efeitos decorativos podem ser desligados e respeitam movimento reduzido.
+- Os botões de efeitos, música e fechamento da galeria fazem parte dos controles com área de toque mínima de 44 px. As brasas ficam no fundo do terminal, com densidade menor em telas compactas. O botão EFX desliga o movimento e a preferência por movimento reduzido deixa as brasas estáticas.
 - Nenhum texto depende de animação de digitação para aparecer. O conteúdo deve estar disponível imediatamente.
 
 ## Critério para alterações futuras

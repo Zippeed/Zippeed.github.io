@@ -6,7 +6,7 @@ import { staticData, languageData } from '../data.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const errors = [];
-const required = ['index.html','styles.css','app.js','data.js','icons.js','ui.js','renderers.js','audio.js','sw.js','manifest.json','404.html','robots.txt','sitemap.xml'];
+const required = ['index.html','styles.css','app.js','data.js','icons.js','ui.js','renderers.js','audio.js','embers.js','sw.js','manifest.json','404.html','robots.txt','sitemap.xml'];
 for (const file of required) if (!fs.existsSync(path.join(root,file))) errors.push(`Arquivo obrigatório ausente: ${file}`);
 const scripts = fs.readdirSync(root).filter(f => f.endsWith('.js')).concat(fs.readdirSync(path.join(root,'scripts')).filter(f => f.endsWith('.js')).map(f => `scripts/${f}`));
 for (const file of scripts) {

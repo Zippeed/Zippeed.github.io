@@ -2,7 +2,7 @@ import { mkdir, copyFile, stat, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
 import { staticData } from '../data.js';
 const root=resolve('.'),out=join(root,'dist');
-const files=['index.html','styles.css','app.js','data.js','icons.js','ui.js','renderers.js','audio.js','sw.js','manifest.json','404.html','robots.txt','sitemap.xml'];
+const files=['index.html','styles.css','app.js','data.js','icons.js','ui.js','renderers.js','audio.js','embers.js','sw.js','manifest.json','404.html','robots.txt','sitemap.xml'];
 const assets=new Set(staticData.affinities.flatMap(c=>c.items).filter(i=>i.image).map(i=>i.image.replace(/^\.\//,'')));
 staticData.gallery.forEach(a=>assets.add(a.replace(/^\.\//,'')));
 for(const asset of [...assets]) assets.add(asset.replace('imagens/','imagens/thumbs/'));
@@ -24,4 +24,4 @@ for(const file of [...files,...assets]){
 }
 await writeFile(join(out,'.nojekyll'),'');
 const sources=await Promise.all(files.filter(f=>/\.(html|css|js)$/.test(f)).map(async f=>(await stat(join(root,f))).size));
-console.log(`Build estático pronto: ${out}\n${files.length+assets.size+1} arquivos | ${(bytes/1024/1024).toFixed(1)} MB com as três músicas.\nHTML/CSS/JS: ${(sources.reduce((a,b)=>a+b,0)/1024).toFixed(1)} KB antes da compressão HTTP.`);
+console.log(`Build estático pronto: ${out}\n${files.length+assets.size+1} arquivos | ${(bytes/1024/1024).toFixed(1)} MB com as trilhas locais.\nHTML/CSS/JS: ${(sources.reduce((a,b)=>a+b,0)/1024).toFixed(1)} KB antes da compressão HTTP.`);

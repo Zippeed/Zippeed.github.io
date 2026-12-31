@@ -13,6 +13,18 @@ export const staticData = {
         { name: "Last.fm", user: "Zippeed", url: "https://www.last.fm/pt/user/Zippeed", icon: "fab fa-lastfm" },
         { name: "Letterboxd", user: "Zippeed", url: "https://letterboxd.com/Zippeed/", icon: "fas fa-ticket" }
     ],
+    soundtracks: {
+        films: [
+            { name: "PROTOTYPE", credit: "Bring Me The Horizon & Sega Bodega · Sonic the Hedgehog 4", platform: "YouTube", url: "https://www.youtube.com/watch?v=uISnliKwvu8" },
+            { name: "Sonic the Hedgehog 3", credit: "Tom Holkenborg", platform: "Paramount Music", url: "https://music.paramount.com/albums/sonic-the-hedgehog-3/" },
+            { name: "Sonic the Hedgehog", credit: "Tom Holkenborg", platform: "Paramount Music", url: "https://music.paramount.com/albums/sonic-the-hedgehog/" }
+        ],
+        games: [
+            { name: "Perfect | Reflections", credit: "Sonic × Shadow Generations", platform: "Spotify", url: "https://open.spotify.com/album/6c80TwLmprOI8cb5xggZts" },
+            { name: "Shadow the Hedgehog", credit: "Shadow the Hedgehog Official Soundtrack", platform: "SEGA", url: "https://sst.sega.jp/catalog/s019.html" },
+            { name: "Sonic Adventure 2", credit: "20th Anniversary Edition", platform: "SEGA", url: "https://sst.sega.jp/catalog/s024.html" }
+        ]
+    },
     affinities: [
         { icon: "fas fa-gamepad", items: [
             { name: "NieR: Automata", image: `${CDN_BASE}/imagens/games/nier-automata.webp` },
@@ -78,7 +90,7 @@ export const staticData = {
             { name: "Touka Kirishima", artist: "Tokyo Ghoul", image: `${CDN_BASE}/imagens/characters/touka.webp` },
             { name: "Beatrix / Bunlith", artist: "It’s Bunlith! The Witch Upstairs", image: `${CDN_BASE}/imagens/characters/beatrix-bunlith.webp` }
         ]},
-        { icon: "fas fa-music", items: [
+        { icon: "fas fa-music", soundtracks: true, items: [
             { name: "Die For You", artist: "Joji", image: `${CDN_BASE}/imagens/albums/DieForYou.webp` },
             { name: "Duvet", artist: "bôa", image: `${CDN_BASE}/imagens/albums/Duvet.webp` },
             { name: "Fake Plastic Trees", artist: "Radiohead", image: `${CDN_BASE}/imagens/albums/FakePlasticTrees.webp` },
@@ -172,6 +184,7 @@ export const languageData = {
     pt: {
         profile: {
             title: "Painel de Dados: Zipped",
+            intro: "Estudo Ciência da Computação e trabalho com DataOps. Amo tecnologia, jogos e boas histórias. Meu jogo favorito é Cyberpunk 2077.",
             fields: [
                 { label: "Idade", value: "22 Anos", icon: "fa-birthday-cake" },
                 { label: "Gênero", value: "Secret", icon: "fa-venus-mars" },
@@ -256,6 +269,7 @@ export const languageData = {
     en: {
         profile: {
             title: "Data Dashboard: Zipped",
+            intro: "I study Computer Science and work in DataOps. I love technology, games, and good stories. My favorite game is Cyberpunk 2077.",
             fields: [
                 { label: "Age", value: "22 Years", icon: "fa-birthday-cake" },
                 { label: "Gender", value: "Secret", icon: "fa-venus-mars" },
@@ -340,6 +354,7 @@ export const languageData = {
     es: {
         profile: {
             title: "Panel de Datos: Zipped",
+            intro: "Estudio Ciencias de la Computación y trabajo en DataOps. Me encantan la tecnología, los videojuegos y las buenas historias. Mi juego favorito es Cyberpunk 2077.",
             fields: [
                 { label: "Edad", value: "22 Años", icon: "fa-birthday-cake" },
                 { label: "Género", value: "Secret", icon: "fa-venus-mars" },
@@ -435,6 +450,7 @@ export const languageData = {
     ja: {
         profile: {
             title: "データダッシュボード: Zipped",
+            intro: "コンピューターサイエンスを学び、DataOpsの仕事をしています。テクノロジー、ゲーム、そして面白い物語が大好きです。一番好きなゲームは『サイバーパンク2077』です。",
             fields: [
                 { label: "年齢", value: "22歳", icon: "fa-birthday-cake" },
                 { label: "性別", value: "Secret", icon: "fa-venus-mars" },

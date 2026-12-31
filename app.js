@@ -1,8 +1,9 @@
 import { staticData, languageData } from './data.js';
 import { icon } from './icons.js';
 import { ui, languageNames, escapeHtml as esc, storage } from './ui.js';
-import { AudioPlayer, formatTime } from './audio.js';
+import { AudioPlayer, formatTime, tracks } from './audio.js';
 import { renderProfile, renderAffinities, renderRecords, renderGallery, renderStatus } from './renderers.js';
+import { createEmbers } from './embers.js';
 
 const $ = id => document.getElementById(id);
 const savedLanguage = storage.get('language', 'pt');
@@ -16,9 +17,11 @@ let savedScroll = 0;
 const player = new AudioPlayer({ onChange: updatePlayer });
 const mobile = matchMedia('(max-width: 960px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const effectsPreference = storage.get('effects', 'off');
+const embers = createEmbers($('chaos-world'), reducedMotion);
+const statusPanel = $('system-status-container');
 const u = () => ui[state.language];
 const t = () => languageData[state.language];
+const isSuper = () => document.body.classList.contains('super-shadow-mode');
 
 function readRoute() {
   const [section, category] = location.hash.slice(1).split('/');
@@ -35,11 +38,17 @@ function render({ focus = false } = {}) {
   $('lang-buttons').innerHTML = Object.entries(languageNames).map(([lang, name]) => `<button class="lang-button" data-lang="${lang}" lang="${lang}" aria-label="${name}" aria-pressed="${lang === state.language}">${lang.toUpperCase()}</button>`).join('');
   $('lang-buttons').setAttribute('aria-label', text.language);
   $('section-label').textContent = tr.menu[state.section];
+  $('case-section').textContent = `PROJECT_SHADOW // ${(state.section === 'profile' ? text.dossier : tr.menu[state.section]).toUpperCase()}`;
   $('space-label').textContent = 'G.U.N. / P-SHADOW';
   $('skip-link').textContent = text.skip;
   $('footer-text').textContent = `G.U.N. TERMINAL // ${state.section.toUpperCase()}`;
-  $('content-window').innerHTML = state.section === 'profile' ? renderProfile(tr.profile, text, tr.status) : state.section === 'affinities' ? renderAffinities(tr.affinities, text, state.category) : state.section === 'records' ? renderRecords(tr.records, text) : renderGallery(tr.gallery, text);
-  $('system-status-container').innerHTML = renderStatus(tr.status, text, state.emeralds);
+  const profile = state.section === 'profile';
+  $('main-content').classList.toggle('profile-page', profile);
+  $('content-window').innerHTML = profile ? renderProfile(tr.profile, text, tr.status, isSuper()) : state.section === 'affinities' ? renderAffinities(tr.affinities, text, state.category) : state.section === 'records' ? renderRecords(tr.records, text) : renderGallery(tr.gallery, text);
+  if (profile) $('profile-status').append(statusPanel);
+  else $('sidebar-footer').before(statusPanel);
+  statusPanel.innerHTML = renderStatus(tr.status, text, state.emeralds, isSuper());
+  embers.setHero($('chaos-hero'));
   $('secret-description').textContent = text.secret;
   $('secret-close').textContent = text.return;
   $('lightbox-close').setAttribute('aria-label', text.close);
@@ -49,11 +58,11 @@ function render({ focus = false } = {}) {
   $('mobile-overlay').setAttribute('aria-label', text.closeMenu);
   $('effects-toggle').setAttribute('aria-label', text.effects);
   $('effects-toggle').title = text.effects;
+  $('official-soundtracks').textContent = text.officialSoundtracks;
   updateMenuLabel();
   updateConnection();
   renderListening();
   updatePlayer();
-  syncThemeImage();
   if (focus) {
     $('content-window').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -68,6 +77,7 @@ function updatePlayer() {
   $('track-name-display').textContent = player.track.name;
   $('player-track-title').textContent = player.track.name;
   $('track-state').textContent = status;
+  $('player-compact').textContent = text.trackCompact;
   $('player-toggle').classList.toggle('is-playing', player.playing);
   $('player-toggle').setAttribute('aria-label', `${text.soundtrack}: ${player.track.name}, ${status}`);
   $('player-toggle-icon').innerHTML = icon(player.playing ? 'pause' : 'play');
@@ -88,7 +98,7 @@ function updatePlayer() {
   $('bgm-seek').value = Number.isFinite(duration) && duration > 0 ? elapsed / duration * 100 : 0;
   $('bgm-seek').setAttribute('aria-label', text.seek);
   $('bgm-seek').setAttribute('aria-valuetext', `${formatTime(elapsed)} / ${formatTime(duration)}`);
-  $('track-count').textContent = `${String(player.index + 1).padStart(2, '0')} / 03`;
+  $('track-count').textContent = `${String(player.index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`;
   $('soundtrack-label').textContent = text.soundtrack;
   $('music-player-container').setAttribute('aria-label', text.soundtrack);
   $('audio-message').textContent = player.error ? text.audioError : '';
@@ -165,14 +175,33 @@ function navigateLightbox(direction) {
   imageIndex = (imageIndex + direction + lightboxItems.length) % lightboxItems.length;
   updateLightbox();
 }
-function syncThemeImage() {
-  document.querySelector('.workspace').classList.toggle('super-active', document.body.classList.contains('super-shadow-mode'));
+function syncChaos() {
+  const powered = isSuper();
+  const image = $('shadow-render');
+  if (image) {
+    const src = powered ? 'imagens/characters/super-shadow.webp' : 'imagens/characters/shadow-hero.webp';
+    if (image.getAttribute('src') !== src) image.src = src;
+    $('shadow-name').textContent = powered ? 'Super Shadow' : t().profile.featured.title;
+    $('shadow-subtitle').textContent = powered ? u().superSubtitle : t().profile.featured.subtitle;
+  }
+  for (const button of statusPanel.querySelectorAll('[data-emerald]')) {
+    button.setAttribute('aria-pressed', String(state.emeralds.has(Number(button.dataset.emerald))));
+  }
+  statusPanel.querySelector('.energy-count').textContent = `${state.emeralds.size}/7`;
+  $('reset-theme').hidden = !powered;
+  $('super-hint').hidden = powered;
+  embers.setSuper(powered);
 }
 function activateSuper() {
-  if ($('easter-egg-overlay').open) return;
+  if (isSuper()) return;
+  for (let index = 0; index < 7; index++) state.emeralds.add(index);
   document.body.classList.add('super-shadow-mode');
-  syncThemeImage();
-  $('reset-theme').hidden = false;
+  syncChaos();
+  const sweep = document.querySelector('.chaos-sweep');
+  if (sweep && !reducedMotion.matches) {
+    sweep.classList.add('is-active');
+    sweep.addEventListener('animationend', () => sweep.classList.remove('is-active'), { once: true });
+  }
   if ($('lightbox').open) $('lightbox').close();
   toggleMenu(false, false);
   $('easter-egg-overlay').showModal();
@@ -180,9 +209,10 @@ function activateSuper() {
   player.select(1, true);
 }
 function syncEffects(enabled) {
-  document.body.classList.toggle('effects-on', enabled && !reducedMotion.matches);
+  document.body.classList.toggle('effects-on', enabled);
   $('effects-toggle').setAttribute('aria-pressed', String(enabled));
-  $('effects-toggle').innerHTML = icon('motion');
+  $('effects-toggle').textContent = enabled ? 'EFX: ON' : 'EFX: OFF';
+  embers.setEnabled(enabled);
 }
 
 $('skip-link').addEventListener('click', event => {
@@ -202,6 +232,11 @@ $('bgm-mute-btn').addEventListener('click', () => player.toggleMute());
 $('bgm-vol-slider').addEventListener('input', event => player.setVolume(Number(event.target.value) / 100));
 $('bgm-seek').addEventListener('input', event => player.seek(Number(event.target.value)));
 $('player-toggle').addEventListener('click', () => togglePlayer());
+$('official-soundtracks').href = `#affinities/${staticData.affinities.findIndex(category => category.soundtracks)}`;
+$('official-soundtracks').addEventListener('click', () => {
+  togglePlayer(false);
+  $('content-window').focus({ preventScroll: true });
+});
 $('mobile-menu-toggle').addEventListener('click', () => toggleMenu());
 $('mobile-overlay').addEventListener('click', () => toggleMenu(false));
 $('effects-toggle').addEventListener('click', () => {
@@ -209,7 +244,6 @@ $('effects-toggle').addEventListener('click', () => {
   storage.set('effects', enabled ? 'on' : 'off');
   syncEffects(enabled);
 });
-reducedMotion.addEventListener('change', () => syncEffects(storage.get('effects', 'off') === 'on'));
 mobile.addEventListener('change', () => { toggleMenu(false, false); });
 $('lang-buttons').addEventListener('click', event => {
   const button = event.target.closest('[data-lang]');
@@ -245,19 +279,20 @@ $('content-window').addEventListener('error', event => {
     card.querySelector('.image-surface').dataset.error = u().imageError;
   }
 }, true);
-$('system-status-container').addEventListener('click', event => {
+statusPanel.addEventListener('click', event => {
   const emerald = event.target.closest('[data-emerald]');
   if (emerald) {
-    state.emeralds.add(Number(emerald.dataset.emerald));
-    emerald.setAttribute('aria-pressed', 'true');
-    document.querySelector('.energy-count').textContent = `${state.emeralds.size}/7`;
+    const index = Number(emerald.dataset.emerald);
+    if (state.emeralds.has(index)) return;
+    state.emeralds.add(index);
     if (state.emeralds.size === 7) activateSuper();
+    else syncChaos();
   }
   if (event.target.closest('#reset-theme')) {
     document.body.classList.remove('super-shadow-mode');
     state.emeralds.clear();
-    $('system-status-container').innerHTML = renderStatus(t().status, u(), state.emeralds);
-    syncThemeImage();
+    syncChaos();
+    statusPanel.querySelector('[data-emerald]').focus({ preventScroll: true });
     player.select(0);
   }
 });
@@ -284,7 +319,7 @@ $('easter-egg-overlay').addEventListener('close', () => document.body.classList.
 const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
 let konamiIndex = 0;
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && !$('lightbox').open && !$('easter-egg-overlay').open) {
     if (state.menuOpen) toggleMenu(false);
     if (!$('music-player-container').hidden) { togglePlayer(false); $('player-toggle').focus(); }
   }
@@ -334,7 +369,7 @@ if ('mediaSession' in navigator) {
 readRoute();
 render();
 $('sidebar').inert = mobile.matches;
-syncEffects(effectsPreference === 'on');
+syncEffects(storage.get('effects', 'on') === 'on');
 fetchNowPlaying();
 // Local development always uses fresh assets. Production keeps the offline shell.
 if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {

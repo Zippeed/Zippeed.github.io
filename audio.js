@@ -3,6 +3,7 @@ export const tracks = [
   { name: 'Theme of Zipped', src: 'audio/normal.mp3' },
   { name: 'Super Shadow', src: 'audio/super.mp3' },
   { name: 'All Hail Shadow', src: 'audio/all_hail_shadow.mp3' },
+  { name: 'ARK Transmission', src: 'audio/ark-transmission.mp3' },
 ];
 export function clampVolume(value) {
   const n = Number(value);
