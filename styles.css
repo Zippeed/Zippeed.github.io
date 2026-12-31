@@ -14,23 +14,23 @@
 
 :root {
   color-scheme:dark;
-  --bg:#050506;
-  --sidebar:#08080a;
-  --surface:#100b10;
-  --line:#3b1c22;
-  --text:#eff0f2;
-  --muted:#b8aeb4;
-  --accent:#ff3648;
-  --accent-strong:#b91c2b;
-  --accent-wash:#29121b;
-  --gold:#e3ba65;
-  --case-stripes:#a92b3e50;
-  --hero-glow:#3d161e;
-  --hero-aura:#ff29482e;
-  --slash-start:#ec263a;
-  --slash-end:#670c1a;
+  --bg:#020203;
+  --sidebar:#040405;
+  --surface:#090607;
+  --line:#2a1015;
+  --text:#eae7e8;
+  --muted:#988e91;
+  --accent:#b81422;
+  --accent-strong:#6e0a13;
+  --accent-wash:#1a0609;
+  --gold:#a31624;
+  --case-stripes:#6e101c44;
+  --hero-glow:#22060a;
+  --hero-aura:#8c0c1824;
+  --slash-start:#8f0e1a;
+  --slash-end:#330409;
   --case-cut:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
-  --green:#87d3a0;
+  --green:#69a87e;
   --body:"Share Tech Mono",Consolas,monospace;
   --mono:var(--body);
   --display:"VT323",Consolas,monospace;
@@ -46,7 +46,7 @@ html {
 
 body {
   margin:0;
-  background:radial-gradient(ellipse at 94% 42%,#220910,transparent 48%),var(--bg);
+  background:radial-gradient(ellipse at 94% 42%,var(--hero-glow),transparent 46%),var(--bg);
   color:var(--text);
   font:16px/1.6 var(--body);
   -webkit-font-smoothing:antialiased;
@@ -152,12 +152,12 @@ svg {
   padding:30px 22px 24px;
   display:flex;
   flex-direction:column;
-  background:#08080af1;
+  background:#040405f5;
   border-right:1px solid var(--line);
   z-index:30;
   overflow-y:auto;
   scrollbar-width:thin;
-  scrollbar-color:#5e323e transparent;
+  scrollbar-color:#3a141b transparent;
 }
 
 .brand {
@@ -207,7 +207,7 @@ svg {
 .avatar-button {
   position:relative;
   padding:2px;
-  background:linear-gradient(140deg,#b9263b,#3e2028 55%,var(--gold));
+  background:linear-gradient(140deg,var(--accent),#1f0a0e 55%,var(--accent-strong));
   clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
 }
 
@@ -266,12 +266,12 @@ svg {
 }
 
 .menu-button:hover {
-  background:#210e12;
-  color:#f5e8eb;
+  background:var(--accent-wash);
+  color:var(--text);
 }
 
 .menu-button[aria-current=page] {
-  background:linear-gradient(90deg,#361018,#170c11);
+  background:linear-gradient(90deg,var(--accent-wash),var(--surface));
   border-left-color:var(--accent);
   color:var(--text);
 }
@@ -298,7 +298,7 @@ svg {
   border:1px solid var(--line);
   border-left-color:var(--accent);
   padding:10px;
-  background:#140b10c9;
+  background:#090607eb;
 }
 
 .listening-card:hover {
@@ -477,7 +477,7 @@ svg {
   gap:16px;
   min-height:73px;
   padding:10px 35px;
-  background:#09090bf5;
+  background:#040405f7;
   border-bottom:1px solid var(--line);
 }
 
@@ -512,7 +512,7 @@ svg {
   gap:1px;
   border:1px solid var(--line);
   padding:2px;
-  background:#0d090a;
+  background:var(--sidebar);
 }
 
 .lang-button {
@@ -525,12 +525,12 @@ svg {
 
 .lang-button:hover {
   color:#fff;
-  background:#291016;
+  background:var(--accent-wash);
 }
 
 .lang-button[aria-pressed=true] {
-  background:#9c1526;
-  color:#fff;
+  background:var(--accent-strong);
+  color:#f3eff0;
 }
 
 .icon-button {
@@ -543,8 +543,8 @@ svg {
 }
 
 .icon-button:hover {
-  background:#2b1118;
-  color:#f2d9de;
+  background:var(--accent-wash);
+  color:var(--text);
 }
 
 .icon-button .icon {
@@ -573,13 +573,13 @@ svg {
 .effects-toggle::before {
   z-index:-2;
   inset:5px 0;
-  background:#6e4a54;
+  background:#4a232b;
 }
 
 .effects-toggle::after {
   z-index:-1;
   inset:6px 1px;
-  background:#150d14;
+  background:var(--surface);
 }
 
 .effects-toggle[aria-pressed=true]::before,.effects-toggle:hover::before {
@@ -607,8 +607,8 @@ svg {
   padding:4px 9px;
   min-height:44px;
   min-width:44px;
-  background:#130d13;
-  border:1px solid #65323e;
+  background:var(--surface);
+  border:1px solid var(--line);
 }
 
 .player-toggle:hover,.player-toggle[aria-expanded=true] {
@@ -622,9 +622,9 @@ svg {
 .record-icon {
   width:26px;
   height:26px;
-  border:1px solid #87323d;
+  border:1px solid var(--accent-strong);
   position:relative;
-  background:#210a10;
+  background:var(--accent-wash);
 }
 
 .record-icon:before,.record-icon:after {
@@ -690,9 +690,9 @@ svg {
   overflow-y:auto;
   overscroll-behavior:contain;
   padding:18px;
-  background:#0e080afc;
-  border:1px solid #9f293a;
-  box-shadow:6px 6px 0 #0008;
+  background:#060405fc;
+  border:1px solid var(--accent-strong);
+  box-shadow:6px 6px 0 #000a;
 }
 
 .player-panel-heading {
@@ -745,8 +745,8 @@ svg {
 }
 
 .play-button {
-  border:1px solid #ad2639;
-  background:#350d16;
+  border:1px solid var(--accent-strong);
+  background:var(--accent-wash);
   color:var(--accent);
 }
 
@@ -809,7 +809,7 @@ input[type=range] {
 .terminal-window {
   border:1px solid var(--line);
   min-height:calc(100svh - 180px);
-  background:linear-gradient(155deg,#190e14c2,#0d0b0eaa 63%);
+  background:linear-gradient(155deg,#100709d4,#060405cc 63%);
   position:relative;
 }
 
@@ -819,7 +819,7 @@ input[type=range] {
   justify-content:space-between;
   gap:16px;
   min-height:39px;
-  background:repeating-linear-gradient(130deg,transparent 0 13px,var(--case-stripes) 14px 18px,transparent 19px 24px),#11090d;
+  background:repeating-linear-gradient(130deg,transparent 0 13px,var(--case-stripes) 14px 18px,transparent 19px 24px),#090506;
   border:1px solid var(--line);
   padding:5px 13px;
   font-size:11px;
@@ -979,7 +979,7 @@ input[type=range] {
 
 .profile-action:hover {
   background:var(--accent);
-  color:var(--bg);
+  color:#fff;
 }
 
 .profile-action:focus-visible {
@@ -997,7 +997,7 @@ input[type=range] {
   margin:0;
   padding:10px 18px;
   border:1px solid var(--line);
-  background:#110c11ed;
+  background:#080506f2;
 }
 
 .profile-status .system-status::before {
