@@ -50,6 +50,6 @@ As sete esmeraldas e o código Konami ativam o modo Super Shadow; o botão de re
 
 O Last.fm depende da API externa e não impede o restante do site de funcionar. Playlists dependem do Spotify. Offline, o terminal e imagens já visitadas continuam disponíveis após a primeira visita em produção; músicas e iframes exigem conexão.
 
-O player inclui a instrumental original **ARK Transmission** e uma lista para escolher as faixas do site.
+O seletor do player reúne as faixas do terminal, de filmes e de jogos. As faixas da fila são arquivos locais e carregam sob demanda.
 
 Ao publicar mudanças futuras, altere a versão `CACHE` de `sw.js`. O build copia apenas os assets referenciados. As músicas são os maiores arquivos do pacote e não baixam no carregamento inicial. As coleções usam miniaturas WebP locais em `imagens/thumbs/`; o lightbox carrega o original apenas ao ampliar. Ao adicionar uma imagem a `data.js`, inclua também sua miniatura no mesmo caminho relativo dentro de `imagens/thumbs/`.

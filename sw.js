@@ -1,5 +1,5 @@
 // Versioned offline shell. Network-first code avoids serving stale releases.
-const CACHE = 'pshadow-v6.2.2';
+const CACHE = 'pshadow-v6.2.3';
 const SHELL = ['./','./index.html','./styles.css','./app.js','./data.js','./ui.js','./icons.js','./audio.js','./renderers.js','./embers.js','./manifest.json','./fonts/VT323-Regular.woff','./fonts/ShareTechMono-Regular.woff','./imagens/characters/perfil.webp','./imagens/characters/black-arms.webp','./imagens/characters/shadow-hero.webp','./imagens/characters/super-shadow.webp'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));

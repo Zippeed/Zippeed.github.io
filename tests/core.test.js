@@ -24,6 +24,13 @@ test('native ended event advances exactly one track',async()=>{const {player,aud
 test('pause from native media controls synchronizes the requested state',async()=>{const {player,audio}=setup();await player.play();audio[0].pause();assert.equal(player.desired,false);assert.equal(player.pending,false);await player.toggle();assert.equal(player.playing,true);});
 test('storage failures do not stop site or audio',()=>{Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new Error('blocked');}});assert.equal(storage.get('language','pt'),'pt');assert.doesNotThrow(()=>storage.set('language','en'));assert.doesNotThrow(()=>new AudioPlayer());delete globalThis.localStorage;});
 test('player time formatting handles unknown metadata',()=>{assert.equal(formatTime(NaN),'0:00');assert.equal(formatTime(Infinity),'0:00');assert.equal(formatTime(125),'2:05');});
+test('player has a localized group for every track and unique local sources', () => {
+  assert.equal(new Set(tracks.map(track => track.src)).size, tracks.length);
+  for (const { src, group = 'site' } of tracks) {
+    assert.match(src, /^audio\/[a-z0-9_/-]+\.mp3$/);
+    for (const text of Object.values(ui)) assert.ok(text.trackGroups[group]);
+  }
+});
 test('all languages render every section without inline handlers or missing translations',()=>{for(const [lang,t] of Object.entries(languageData)){for(const html of [renderProfile(t.profile,ui[lang]),renderGallery(t.gallery,ui[lang]),renderRecords(t.records,ui[lang]),...staticData.affinities.map((_,i)=>renderAffinities(t.affinities,ui[lang],i))]){assert.doesNotMatch(html,/undefined|onclick=|onload=|<iframe/i);assert.match(html,/<(?:h1|section|header)/);}}});
 test('playlist URLs remain inert until opened',()=>{const html=renderAffinities(languageData.pt.affinities,ui.pt,8);assert.match(html,/<details/);assert.match(html,/data-embed="https:\/\/open.spotify.com/);assert.doesNotMatch(html,/<iframe/);});
 test('Super Shadow keeps its localized subtitle and reset controls in all languages', () => {

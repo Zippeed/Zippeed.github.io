@@ -652,13 +652,18 @@ svg {
 
 .player-summary {
   display:grid;
+  grid-template-columns:minmax(0,1fr);
   gap:1px;
   min-width:130px;
+  max-width:184px;
 }
 
 .player-summary>span {
   font-size:12px;
   color:#e3d8da;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
 .player-summary>small {

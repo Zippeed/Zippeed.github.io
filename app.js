@@ -59,6 +59,7 @@ function render({ focus = false } = {}) {
   $('effects-toggle').setAttribute('aria-label', text.effects);
   $('effects-toggle').title = text.effects;
   $('site-track-label').textContent = text.siteTrack;
+  renderTrackOptions(text.trackGroups);
   updateMenuLabel();
   updateConnection();
   renderListening();
@@ -67,6 +68,19 @@ function render({ focus = false } = {}) {
     $('content-window').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+}
+
+function renderTrackOptions(labels) {
+  const groups = new Map();
+  tracks.forEach(({ name, group = 'site' }, index) => {
+    if (!groups.has(group)) {
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = labels[group];
+      groups.set(group, optgroup);
+    }
+    groups.get(group).append(new Option(name, String(index)));
+  });
+  $('bgm-track').replaceChildren(...groups.values());
 }
 
 function updatePlayer() {
@@ -235,7 +249,6 @@ $('bgm-next-btn').addEventListener('click', () => player.select(player.index + 1
 $('bgm-mute-btn').addEventListener('click', () => player.toggleMute());
 $('bgm-vol-slider').addEventListener('input', event => player.setVolume(Number(event.target.value) / 100));
 $('bgm-seek').addEventListener('input', event => player.seek(Number(event.target.value)));
-$('bgm-track').replaceChildren(...tracks.map(({ name }, index) => new Option(name, String(index))));
 $('bgm-track').addEventListener('change', event => player.select(Number(event.target.value)));
 $('player-toggle').addEventListener('click', () => togglePlayer());
 document.querySelector('.player-anchor').addEventListener('focusout', event => {
