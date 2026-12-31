@@ -1,6 +1,6 @@
 {
   "name": "pshadow-terminal",
-  "version": "6.2.3",
+  "version": "6.2.4",
   "private": true,
   "type": "module",
   "description": "Site pessoal de Zipped. JavaScript modular, CSS nativo e zero dependências de runtime.",

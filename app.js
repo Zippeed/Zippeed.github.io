@@ -8,8 +8,6 @@ import { createEmbers } from './embers.js';
 const $ = id => document.getElementById(id);
 const savedLanguage = storage.get('language', 'pt');
 const state = { language: Object.hasOwn(languageData, savedLanguage) ? savedLanguage : 'pt', section: 'profile', category: 0, emeralds: new Set(), menuOpen: false };
-let listeningTrack = null;
-let nowPlayingRequest = null;
 let lightboxItems = [];
 let imageIndex = 0;
 let imageTrigger = null;
@@ -150,23 +148,7 @@ function updateConnection() {
 function renderListening() {
   const text = u();
   $('now-playing').setAttribute('aria-label', `${text.lastfm} (${text.external})`);
-  $('now-playing').innerHTML = `<span class="listening-heading">${icon('music')}${listeningTrack ? (listeningTrack.now ? text.listening : text.lastPlayed) : 'Last.fm'}${icon('arrow')}</span><span class="listening-track">${esc(listeningTrack?.name || text.unavailable)}</span><span class="listening-artist">${esc(listeningTrack?.artist || '@Zippeed')}</span>`;
-}
-async function fetchNowPlaying() {
-  if (document.hidden || !navigator.onLine || nowPlayingRequest) return;
-  nowPlayingRequest = new AbortController();
-  const timer = setTimeout(() => nowPlayingRequest?.abort(), 7000);
-  try {
-    const response = await fetch('https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=Zippeed&api_key=31c08757e873df3470825f5bff492629&format=json&limit=1', { signal: nowPlayingRequest.signal });
-    if (!response.ok) return;
-    const data = await response.json();
-    const track = data.recenttracks?.track?.[0];
-    if (track) {
-      listeningTrack = { name: track.name || '—', artist: track.artist?.['#text'] || '—', now: track['@attr']?.nowplaying === 'true' };
-      renderListening();
-    }
-  } catch { /* Last.fm is optional; the rest of the page stays available. */ }
-  finally { clearTimeout(timer); nowPlayingRequest = null; }
+  $('now-playing').innerHTML = `<span class="listening-heading">${icon('music')}Last.fm${icon('arrow')}</span><span class="listening-track">${esc(text.unavailable)}</span><span class="listening-artist">@Zippeed</span>`;
 }
 function openLightbox(index, trigger) {
   lightboxItems = state.section === 'gallery' ? staticData.gallery.map((src, i) => ({ image: src, name: `${u().photo} ${i + 1}` })) : staticData.affinities[state.category].items.filter(item => item.image);
@@ -375,10 +357,8 @@ window.addEventListener('hashchange', () => {
   render({ focus: previousSection !== state.section });
   if (previousSection === state.section && state.section === 'affinities') $('content-window').querySelector(`[data-category="${state.category}"]`)?.focus({ preventScroll: true });
 });
-window.addEventListener('online', () => { updateConnection(); fetchNowPlaying(); });
+window.addEventListener('online', updateConnection);
 window.addEventListener('offline', updateConnection);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) fetchNowPlaying(); });
-setInterval(fetchNowPlaying, 60000);
 if ('mediaSession' in navigator) {
   for (const [action, handler] of Object.entries({ play: () => player.play(), pause: () => player.pause(), previoustrack: () => player.select(player.index - 1), nexttrack: () => player.select(player.index + 1) })) {
     try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Optional browser integration. */ }
@@ -388,7 +368,6 @@ readRoute();
 render();
 $('sidebar').inert = mobile.matches;
 syncEffects(storage.get('effects', 'on') === 'on');
-fetchNowPlaying();
 // Local development always uses fresh assets. Production keeps the offline shell.
 if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {}));
