@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { AudioPlayer, clampVolume, formatTime, tracks } from '../audio.js';
 import { storage, escapeHtml, ui } from '../ui.js';
 import { languageData, staticData } from '../data.js';
-import { renderAffinities, renderGallery, renderProfile, renderRecords, renderSoundtracks, renderStatus } from '../renderers.js';
+import { renderAffinities, renderGallery, renderProfile, renderRecords, renderStatus } from '../renderers.js';
 
 class FakeAudio extends EventTarget {
   paused=true;ended=false;currentTime=0;duration=180;volume=0;muted=false;
@@ -35,15 +35,6 @@ test('Super Shadow keeps its localized subtitle and reset controls in all langua
     assert.match(profile, /super-shadow\.webp/);
     assert.match(status, /role="status">7\/7/);
     assert.doesNotMatch(status, /id="reset-theme"[^>]+hidden/);
-  }
-});
-test('official soundtracks are localized external links separated from affinities', () => {
-  const music = staticData.affinities.findIndex(item => item.icon === 'fas fa-music');
-  for (const [lang, t] of Object.entries(languageData)) {
-    const html = renderSoundtracks(ui[lang]);
-    assert.match(html, /<a href="https:\/\/www.youtube.com\/watch\?v=uISnliKwvu8" target="_blank"/);
-    assert.doesNotMatch(html, /undefined|<iframe|<audio|<video/);
-    assert.doesNotMatch(renderAffinities(t.affinities, ui[lang], music), /PROTOTYPE/);
   }
 });
 test('records cover the same items in all four languages', () => {

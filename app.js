@@ -2,7 +2,7 @@ import { staticData, languageData } from './data.js';
 import { icon } from './icons.js';
 import { ui, languageNames, escapeHtml as esc, storage } from './ui.js';
 import { AudioPlayer, formatTime, tracks } from './audio.js';
-import { renderProfile, renderAffinities, renderRecords, renderGallery, renderStatus, renderSoundtracks } from './renderers.js';
+import { renderProfile, renderAffinities, renderRecords, renderGallery, renderStatus } from './renderers.js';
 import { createEmbers } from './embers.js';
 
 const $ = id => document.getElementById(id);
@@ -58,8 +58,6 @@ function render({ focus = false } = {}) {
   $('mobile-overlay').setAttribute('aria-label', text.closeMenu);
   $('effects-toggle').setAttribute('aria-label', text.effects);
   $('effects-toggle').title = text.effects;
-  $('official-soundtracks-label').textContent = text.officialSoundtracks;
-  $('official-soundtracks').innerHTML = renderSoundtracks(text);
   $('site-track-label').textContent = text.siteTrack;
   updateMenuLabel();
   updateConnection();

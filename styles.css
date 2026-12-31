@@ -789,23 +789,6 @@ input[type=range] {
   display:none;
 }
 
-.player-soundtracks {
-  margin-top:9px;
-  border-top:1px solid var(--line);
-}
-
-.player-soundtracks summary {
-  min-height:44px;
-  padding:8px 0;
-  color:var(--gold);
-  font-size:13px;
-  cursor:pointer;
-}
-
-.player-soundtracks summary:hover {
-  text-decoration:underline;
-}
-
 #main-content {
   position:relative;
   z-index:1;
@@ -1290,54 +1273,6 @@ dd {
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
   gap:24px 16px;
-}
-
-.soundtrack-groups {
-  display:grid;
-  gap:10px;
-}
-
-.soundtrack-groups h2 {
-  color:var(--gold);
-  font-size:23px;
-}
-
-.soundtrack-groups ul {
-  margin:5px 0 0;
-  padding:0;
-  list-style:none;
-}
-
-.soundtrack-groups a {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  min-height:44px;
-  padding:6px 0;
-  border-bottom:1px solid var(--line);
-  font-size:14px;
-}
-
-.soundtrack-groups small {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.soundtrack-platform {
-  flex-shrink:0;
-  color:var(--gold);
-  font-size:12px;
-}
-
-.soundtrack-platform>.icon {
-  width:13px;
-  height:13px;
-}
-
-.soundtrack-groups a:hover {
-  color:var(--accent);
 }
 
 .image-card {

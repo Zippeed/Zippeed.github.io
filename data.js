@@ -13,18 +13,6 @@ export const staticData = {
         { name: "Last.fm", user: "Zippeed", url: "https://www.last.fm/pt/user/Zippeed", icon: "fab fa-lastfm" },
         { name: "Letterboxd", user: "Zippeed", url: "https://letterboxd.com/Zippeed/", icon: "fas fa-ticket" }
     ],
-    soundtracks: {
-        films: [
-            { name: "PROTOTYPE", credit: "Bring Me The Horizon & Sega Bodega · Sonic the Hedgehog 4", platform: "YouTube", url: "https://www.youtube.com/watch?v=uISnliKwvu8" },
-            { name: "Sonic the Hedgehog 3", credit: "Tom Holkenborg", platform: "Paramount Music", url: "https://music.paramount.com/albums/sonic-the-hedgehog-3/" },
-            { name: "Sonic the Hedgehog", credit: "Tom Holkenborg", platform: "Paramount Music", url: "https://music.paramount.com/albums/sonic-the-hedgehog/" }
-        ],
-        games: [
-            { name: "Perfect | Reflections", credit: "Sonic × Shadow Generations", platform: "Spotify", url: "https://open.spotify.com/album/6c80TwLmprOI8cb5xggZts" },
-            { name: "Shadow the Hedgehog", credit: "Shadow the Hedgehog Official Soundtrack", platform: "SEGA", url: "https://sst.sega.jp/catalog/s019.html" },
-            { name: "Sonic Adventure 2", credit: "20th Anniversary Edition", platform: "SEGA", url: "https://sst.sega.jp/catalog/s024.html" }
-        ]
-    },
     affinities: [
         { icon: "fas fa-gamepad", items: [
             { name: "NieR: Automata", image: `${CDN_BASE}/imagens/games/nier-automata.webp` },
